@@ -24,7 +24,7 @@ These aren't necessarily perfect, but at least have an initial implementation:
 
 # Desired components
 
-If you're interested in creating a web component that others can use, why not pick off one of the general-purpose components below and help us complete the collection?
+If you're interested in creating a web component that others can use, why not take a shot at one of the general-purpose components below and help us complete the collection? If one of these interests you, feel free to run your plan/idea/questions by project member [Jan Miksovsky](https://github.com/JanMiksovsky).
 
 * Accordion. A list that can have a single item or multiple items expanded to show more detail. Should be built upon polymer-selector.
 * Alphabetic indices. Renders the characters in a culture’s alphabet in standard order (e.g., as a vertical or horizontal strip). If supplied with a set of strings (or array of objects with key pointing to the important data member?), the UI will disable those characters which are not found as the initial character of any string.
