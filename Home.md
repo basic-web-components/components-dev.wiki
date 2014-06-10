@@ -1,1 +1,1 @@
-Welcome to the all-components wiki!
+[[Ten principles for great general-purpose web components|Ten-Principles-for-Great-General-Purpose-Web-Components]]
