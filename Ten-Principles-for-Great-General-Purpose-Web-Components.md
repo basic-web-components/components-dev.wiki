@@ -44,7 +44,7 @@ But rather than deliver this as a monolithic component that tries to cover every
 
 * [core-selection](https://github.com/Polymer/core-selection) is a base class in the Polymer library. It’s role is to remember an element that has been selected. Beyond that, it imposes no semantics about selection means. It provides no user interface of its own.
 * [core-selector](https://github.com/Polymer/core-selector) is another Polymer class which derives from core-selection. It’s primary responsibility is to track which of an element’s children is currently selected. It marks a child as selected, but doesn’t impose a notion of what a selected child element should actually look like — that decision is left open to the author.
-* [basic-modes](http://component.kitchen/components/basic-modes) simply ensures that only one of its children is shown at any given time. It inherits most of its behavior from core-selector. To this, basic-modes adds styling to only show the selected child element. That is, it takes core-selector’s notion of selection, and defines that to mean that a selected child — and only the selection child — is shown. (To enable composability, it adds support for content redistribution — see below — but hopefully that ability will someday get factored into a base class or the platform.)
+* [basic-modes](http://component.kitchen/components/basic-modes) simply ensures that only one of its children is shown at any given time. It inherits most of its behavior from core-selector. To this, basic-modes adds styling to only show the selected child element. That is, it takes core-selector’s notion of selection, and defines that to mean that a selected child — and only the selection child — is shown. (To enable composability, it adds support for content reprojection — see below — but hopefully that ability will someday get factored into a base class or the platform.)
 * [basic-sequence](http://component.kitchen/components/basic-sequence) inherits from basic-modes, adding the ability to navigate forward and backward through the set of children with optional visual effects. This component doesn’t actually provide any user interface for navigating forward and backward, because there are many possible ways that can be accomplished.
 * [basic-sequence-navigator](http://component.kitchen/components/basic-sequence-navigator) implements just one common user interface pattern for navigating forward and backward through a set of children: a pair of Next and Previous buttons. This component hosts an instance of basic-sequence to handle the navigation transitions.
 * [basic-slideshow](http://component.kitchen/components/basic-slideshow) subclasses basic-sequence, and adds the notion of timed navigation to basic-sequence to present a sequence of elements (often images) that automatically advance. This is a completely different way to present a sequence of child images, and is therefore delivered as a separate component.
@@ -62,17 +62,17 @@ Here are some ways your general-purpose component should be accommodating:
 
 * Your component should function in a variety of layouts. Authors may want to set CSS display attribute values like inline (or inline-block), block, or table-cell. They may also want to set position values like relative or absolute. Your component should do something reasonable in these cases; it shouldn’t be usable only in one particular layout.
 * Your component should cope with a variety of layouts for the child elements. An author might, for example, want to make a child element expand to fill the interior of your component. Alternatively, the author might want to fix the size of your component, then put an overly-tall set of elements inside it and expect to be able to scroll the contents.
-* Your component should allow the set of children to be changed at run-time. This is currently challenging to support; see the “Be composable” *** LINK *** principle.
+* Your component should allow the set of children to be changed at run-time. This is currently challenging to support; see the [Be composable](#composable) principle.
 * If the component supports child elements, it should cope with any type of child element. If your component typically expects <img> elements as children, it should nevertheless be resilient if a child element is not an image. While you might only envision scenarios for the component that entail images, an author may find a new use for it that involves other types of child elements.
 * Your component should also function in the case where the author puts no child elements inside. Even if that means the component cannot be seen, the component shouldn’t crash. It could easily be the case that child elements will dynamically be added later through code.
 * Your component should allow properties to be set in any order.
 * Your component should take on a reasonable size based on its contents. The built-in HTML elements all auto-size, so good components should too; it shouldn’t be necessary to set an explicit size on the component to get it to look right. It’s easy to create an image carousel element that needs to have its height and width hard-coded in styling, or can only cope with images of a certain fixed size, but that greatly limits the carousel’s utility and appeal.
-* Your component should cope with run-time changes in child element size. This is a significant **implementation challenge**. E.g., a common type of general-purpose component is one that performs a layout task, such as creating a set of stacked columns a la Pinterest. Such components not only need to adjust the layout when the window resizes, but also in response to changes in child element size. This can prove difficult, especially in regards to redistributed content (see “Be composable”).
+* Your component should cope with run-time changes in child element size. This is a significant **implementation challenge**. E.g., a common type of general-purpose component is one that performs a layout task, such as creating a set of stacked columns a la Pinterest. Such components not only need to adjust the layout when the window resizes, but also in response to changes in child element size. This can prove difficult, especially in regards to reprojected content (see “Be composable”).
 * Avoid having your component’s code traverse or manipulate the DOM outside the component. These operations can easily conflict with other work the author is doing. The author is not expecting your component to do anything to the outer page, and it can be exasperating for them to track down where the unexpected behavior is coming from. (Exception: there’s a certain kind of component, usually invisible, that exists with the explicit purpose of manipulating another component, often indicated with a “target” attribute.)
 
 This list is somewhat daunting. These points represent an ideal to strive for, rather than stating enforced minimum requirements. A general component that does something useful in the most common cases may still be a good start, as long as it can be gradually extended to cope with unusual cases.
 
-Also see the section on *** adapting to the user and the device ***.
+Also see the section on [adapting to the user and the device](#user-and-device).
 
 # 4. <a name="immediately-useful"></a>Be useful right out of the box
 
@@ -88,7 +88,7 @@ A good general component should be useful right away, with zero setup required. 
 That plain tag should be sufficient for a general-purpose component.
 
 * Avoid requiring attributes on the opening tag. Your component should provide good default values for all attributes. Exceptions are components with no visual representation that act as data loaders (which require, for example, a URL attribute) or invisible data connectors (to general-purpose storage mechanisms like cookies or localStorage).
-* Avoid requiring CSS styling. It can be tricky to strike the right balance; see the discussion on “Be styleable”. *** LINK ***
+* Avoid requiring CSS styling. It can be tricky to strike the right balance; see the discussion on [Be styleable](#styleable).
 * Avoid requiring JavaScript to initialize the component or to perform the component’s most basic function.
 * Avoid requiring changes to the component host (e.g., the page) in order to properly host the component. Likewise, avoid requiring changes to the child elements to get them to work inside the component.
 
@@ -98,7 +98,7 @@ As a rule of thumb, if an author must follow a set of component-specific instruc
 
 Much of the point of a general-purpose web component is to provide a foundation upon which others can build. Authors will use your component to create their own user interfaces, often combining your component with other existing components to create a new component. That’s called `composability`.
 
-If you want other people to use your component as a piece in one of their own components, you need to support content redistribution. That means that someone should be able to put a `<content>` tag inside your component, and your component should be able to treat that content — the elements distributed to the `<content>` node — just as if those elements were direct children of the component.
+If you want other people to use your component as a piece in one of their own components, you need to support content [reprojection](http://w3c.github.io/webcomponents/explainer/#reprojection). That means that someone should be able to put a `<content>` tag inside your component, and your component should be able to treat that content — the elements distributed to the `<content>` node — just as if those elements were direct children of the component.
 
 Example: You create a component `<sort-children>` that sorts its child elements by some key. Now imagine an author wants to incorporate your `<sort-children>` component into a component of their own, maybe one called `<sort-and-filter>`. They write their component like so:
 
@@ -117,7 +117,7 @@ Example: You create a component `<sort-children>` that sorts its child elements 
 
 What this author wants is to have your component take care of sorting the children, and then they’ll do work to filter that set somehow. The challenge is that, in this example, your `<sort-children>` component is always going to see exactly one child: the `<content>` element. This author expects that your component will dig into the `<content>` to find the elements distributed to that node, and sort those.
 
-This is currently a considerable **implementation challenge**. Writing code to traverse the content tree is tedious and complex, and feels like its working against the grain of the current design for Shadow DOM tree composition. Nevertheless, you’ll need to support such behavior if you’re going to make your component readily composable. The basic-web-components project is working on helper functions and other tools to more easily support content redistribution — so that it will be easier for you to write components that meet this composability standard.
+This is currently a considerable **implementation challenge**. Writing code to traverse the content tree is tedious and complex, and feels like its working against the grain of the current design for Shadow DOM tree composition. Nevertheless, you’ll need to support such behavior if you’re going to make your component readily composable. The basic-web-components project is working on helper functions and other tools to more easily support content reprojection — so that it will be easier for you to write components that meet this composability standard.
 
 # 6. <a name="styleable"></a>Be styleable
 
@@ -125,7 +125,7 @@ A huge advantage of web components over earlier frameworks is a better way to le
 
 That said, there’s an inherent and unresolved tension in creating styleable general-purpose components. Authors want components that satisfy both of the following conflicting criteria:
 
-* No styling should be required. As noted above, a component should be ready to use “out of the box” *** LINK *** and look fairly good. An author should be able to type in a plain tag and get something simple but attractive. They should not have to apply any styles to that component to get it to appear and function normally.
+* No styling should be required. As noted above, a component should be [ready to use out of the box](#immediately-useful) and look fairly good. An author should be able to type in a plain tag and get something simple but attractive. They should not have to apply any styles to that component to get it to appear and function normally.
 * The component should come with an absolute minimum degree of styling. The more styles the component has, the harder the author must fight with the component to get it to look appropriate for their application’s own visual design.
 
 This problem will be compounded when a component evolves and acquires more styling. Suppose you give your component a light gray background so that its “out of the box” appearance looks reasonable. An author overrides that background to be red so that it fits in with their red visual theme. Later, you decide that your component requires a border somewhere to clearly delineate its contents from the outer page. Unfortunately, the aforementioned author wasn’t prepared to override this new border. When they pick up a new version of your component, they’ll end up with a red background but a gray border. That may not be what they want. If this happens too often, the author may come to feel that the use of a general-purpose component is not worth the trouble.
@@ -140,7 +140,7 @@ The best resolution to this tension is still an open question. For the time bein
 Keep in mind that there are two kinds of styling: _structural styling_, which is necessary for the component to function, and _aesthetic styling_, which lets the component convey a mood or statement through its appearance. If you’re developing a menu bar component, a fair amount of structural styling is required just to get the menu bar elements into the expected position, deliver pop-up effects, and so on. Employ as much structural styling as you believe is necessary. It’s aesthetic styling that you should keep to a minimum in a general-purpose web component.
 
 *** BELOW NO LONGER APPEARS CORRECT. Verify in some real component ***
-One current **implementation challenge** creating components that are stylelable and composable *** LINK *** is that there is no way to create a CSS selector that reaches deep into redistributed content.
+One current **implementation challenge** creating components that are stylelable and composable *** LINK *** is that there is no way to create a CSS selector that reaches deep into reprojected content.
 
 ```
 <!-- Show text content in a larger size -->
@@ -169,13 +169,13 @@ As noted in the section composability, it’s useful for an author to be able to
 </polymer-element>
 ```
 
-Unfortunately, the styling in magnify-text will apply to its direct content — the `<content>` node itself — but _not_ to the implicit (redistributed) content of the my-element component. To get the desired result, magnify-text must define the style this way:
+Unfortunately, the styling in magnify-text will apply to its direct content — the `<content>` node itself — but _not_ to the implicit (reprojected) content of the my-element component. To get the desired result, magnify-text must define the style this way:
 
 ```
   <style>
   polyfill-next-selector { content: ‘:host > *’ }
   ::content, /* Style direct children */
-  ::content ::content /* Style redistributed content */ {
+  ::content ::content /* Style reprojected content */ {
     font-size: larger;
   }
   </style>
@@ -187,7 +187,7 @@ This solution is not general enough. If someone hosts a `<my-element>` inside an
 
 A general-purpose component should not only be useful in its own right, but also serve as a foundation other people can build upon and specialize to their own needs. Composability partly addresses this (see above), but another, more complex aspect of extensibility is support for subclassing. A web component author should be able to subclass your component (in Polymer, by use of the “extends” syntax) to create a new, specialized version of your component. The subclass should receive all the benefits of your base component class, as well as offer some interesting new abilities.
 
-Unfortunately, creating subclassable web components is currently an **implementation challenge**. For one thing, there’s no easy way for a subclass to fill in part of a base class instance — to add some new HTML elements to those already provided by the base class. That problem may or may not get fixed. *** LINK to bug *** In the meantime, subclasses are generally limited to wrapping or surrounding a base class instance through use of the `<shadow>` element.
+Unfortunately, creating subclassable web components is currently an **implementation challenge**. For one thing, there’s no easy way for a subclass to fill in part of a base class instance — to add some new HTML elements to those already provided by the base class. That [issue](https://www.w3.org/Bugs/Public/show_bug.cgi?id=22344) is currently on hold, and may or may not get fixed. In the meantime, subclasses are generally limited to wrapping or surrounding a base class instance through use of the `<shadow>` element.
 
 That said, there are some things you can do to make your component more easily subclassable.
 
