@@ -36,16 +36,18 @@ Here are some ways to gauge whether your component is focused on a single job:
 * You should be able to state the single, core role of the component concisely (ideally, in a single sentence) at the top of the component’s source code. If you find yourself listing out multiple responsibilities which are unique to your component, it’s probably doing more than one thing. You should probably break the component apart into smaller pieces. If your component inherits abilities from base classes, that’s another matter; what’s important is that your component itself contribute a very focused set of functionality.
 * It should be meaningful to use your component’s attributes/properties/methods in combination. If your component has two properties that can never be used in combination (“If the foo property is true, then the bar property must be set to false...”), you may need to refactor your component into multiple components that derive from a shared base class. The same thing goes for methods that have restrictions (“You can’t invoke the foo() method on this component if the bar attribute is true”).
 
-As an example, consider the separation of concerns among a small set of related components in the basic-web-components collection:
+As an example, consider the separation of concerns among a small set of components in the basic-web-components collection related to navigating through sequences of child elements in various ways. Such a facility is often provided by a carousel component:
 
-*** class diagram ***
+![basic-sequence-navigator](https://raw.githubusercontent.com/basic-web-components/basic-sequence-navigator/master/preview.png "basic-sequence-navigator")
+
+But rather than deliver this as a monolithic component that tries to cover every conceivable carousel situation, this component is built up from simpler pieces that each focus on doing one thing really well:
 
 * **core-selection** is a base class in the Polymer library. It’s role is to remember an element that has been selected. Beyond that, it imposes no semantics about selection means. It provides no user interface of its own.
 * **core-selector** is another Polymer class which derives from core-selection. It’s primary responsibility is to track which of an element’s children is currently selected. It marks a child as selected, but doesn’t impose a notion of what a selected child element should actually look like — that decision is left open to the author.
 * **basic-modes** simply ensures that only one of its children is shown at any given time. It inherits most of its behavior from core-selector. To this, basic-modes adds styling to only show the selected child element. That is, it takes core-selector’s notion of selection, and defines that to mean that a selected child — and only the selection child — is shown. (To enable composability, it adds support for content redistribution — see below — but hopefully that ability will someday get factored into a base class or the platform.)
 * **basic-sequence** inherits from basic-modes, adding the ability to navigate forward and backward through the set of children with optional visual effects. This component doesn’t actually provide any user interface for navigating forward and backward, because there are many possible ways that can be accomplished.
 * **basic-sequence-navigator** implements just one common user interface pattern for navigating forward and backward through a set of children: a pair of Next and Previous buttons. This component hosts an instance of basic-sequence to handle the navigation transitions.
-* **basic-slideshow** subclasses basic-sequence, and adds the notion of timed navigation to basic-sequence to present a sequence of elements (often images) that automatically advance.
+* **basic-slideshow** subclasses basic-sequence, and adds the notion of timed navigation to basic-sequence to present a sequence of elements (often images) that automatically advance. This is a completely different way to present a sequence of child images, and is therefore delivered as a separate component.
 
 Note that each class is generally focused on doing one thing really well. This factoring of responsibilities allows developers to pick up and get only the functionality they need.
 
