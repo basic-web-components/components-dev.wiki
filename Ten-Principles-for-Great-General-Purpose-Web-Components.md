@@ -139,50 +139,6 @@ The best resolution to this tension is still an open question. For the time bein
 
 Keep in mind that there are two kinds of styling: _structural styling_, which is necessary for the component to function, and _aesthetic styling_, which lets the component convey a mood or statement through its appearance. If you’re developing a menu bar component, a fair amount of structural styling is required just to get the menu bar elements into the expected position, deliver pop-up effects, and so on. Employ as much structural styling as you believe is necessary. It’s aesthetic styling that you should keep to a minimum in a general-purpose web component.
 
-*** BELOW NO LONGER APPEARS CORRECT. Verify in some real component ***
-One current **implementation challenge** creating components that are stylelable and composable *** LINK *** is that there is no way to create a CSS selector that reaches deep into reprojected content.
-
-```
-<!-- Show text content in a larger size -->
-<polymer-element name=”magnify-text” noscript>
-<template>
-  <style>
-  polyfill-next-selector { content: ‘:host > *’ }
-  ::content {
-    font-size: larger;
-  }
-  </style>
-  <content></content>
-</template>
-</polymer-element>
-```
-
-As noted in the section composability, it’s useful for an author to be able to use this magnify-text component inside of their own component:
-
-```
-<polymer-element name=”my-element” noscript>
-<template>
-  <magnify-text>
-    <content></content>
-  </magnify-text>
-</template>
-</polymer-element>
-```
-
-Unfortunately, the styling in magnify-text will apply to its direct content — the `<content>` node itself — but _not_ to the implicit (reprojected) content of the my-element component. To get the desired result, magnify-text must define the style this way:
-
-```
-  <style>
-  polyfill-next-selector { content: ‘:host > *’ }
-  ::content, /* Style direct children */
-  ::content ::content /* Style reprojected content */ {
-    font-size: larger;
-  }
-  </style>
-```
-
-This solution is not general enough. If someone hosts a `<my-element>` inside another component, the styling will break again.
-
 # 7. <a name="extensible"></a>Be extensible
 
 A general-purpose component should not only be useful in its own right, but also serve as a foundation other people can build upon and specialize to their own needs. Composability partly addresses this (see above), but another, more complex aspect of extensibility is support for subclassing. A web component author should be able to subclass your component (in Polymer, by use of the “extends” syntax) to create a new, specialized version of your component. The subclass should receive all the benefits of your base component class, as well as offer some interesting new abilities.
