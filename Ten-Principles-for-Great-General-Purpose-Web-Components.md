@@ -2,24 +2,22 @@ This page lays out the principles that guide the development of the basic-web-co
 
 The core principles are:
 
- 1. Address a common need.
- 2. Do one job really well.
- 3. Work predictably in a wide variety of circumstances.
- 4. Be useful right out of the box.
- 5. Be composable.
- 6. Be styleable.
- 7. Be extensible.
- 8. Think small.
- 9. Adapt to the user and device.
- 10. Deliver the key benefit to HTML authors, not just coders.
-
-** make the above links to details **
+ 1. [Address a common need.](#common-need)
+ 2. [Do one job really well.](#one-job-really-well)
+ 3. [Work predictably in a wide variety of circumstances.](#work-predictably)
+ 4. [Be useful right out of the box.](#immediately-useful)
+ 5. [Be composable.](#composable)
+ 6. [Be styleable.](#styleable)
+ 7. [Be extensible.](#extensible)
+ 8. [Think small.](#think-small)
+ 9. [Adapt to the user and device.](#user-and-device)
+ 10. [Deliver the key benefit to HTML authors, not just coders.](#html-authors)
 
 These principles largely enumerate aspects of the standard HTML elements. That set of elements has been tried and tested over many years, and great general-purpose web components should aspire to that level of functionality.
 
 The web component ecosystem is evolving rapidly, and these principles will undoubtedly co-evolve with that ecosystem as we all learn better how to create good building blocks. Today, the initial web component platform contains imperfections that make it quite challenging to meet all of the principles listed above. Cases where this is particularly hard, or the best answer is not yet widely understood, are flagged as **implementation challenges** below.
 
-# 1. Address a common need
+# 1. <a name="common-need"></a>Address a common need
 
 The goal of the basic-web-components project is to provide solid components for very common user interface patterns. Good candidates for new components in this project are user interface patterns that a huge number of sites and apps currently implement by hand today. A pull-to-refresh or infinite scrolling component would be good examples, as those patterns appear everywhere.
 
@@ -29,7 +27,7 @@ General-purpose components help other people create their own finished user inte
 * A component that is hard-wired to deliver a complete, pre-packaged user experience — entailing minimal or no content from the application developer — is unlikely to be general-purpose.
 * A component hard-wired to work with a specific backend service is unlikely to be general-purpose. A component that renders a Facebook Like button may be solving a need that’s ubiquitous and useful, but it still wouldn’t be general.
 
-# 2. Do one job really well
+# 2. <a name="one-job-really-well"></a>Do one job really well
 
 Web components allow you to break apart complex user interface tasks into meaningful pieces. Old frameworks had limitations that led to monolithic widgets — things that could perform numerous tasks depending on how one adjusted their many customization options. Now that the old limitations are largely gone, monolithic widgets that do many jobs are no longer necessary or desirable. Instead, each web component should do one job really, really well.
 
@@ -53,7 +51,7 @@ Note that each class is generally focused on doing one thing really well. This f
 
 For example, suppose a developer wants to implement an image carousel that uses small dots at the bottom of the carousel to navigate. They can use the basic-sequence component for this purpose, because that handles navigation (but comes with no navigation UI of its own). All the developer will need to do is dynamically create the appropriate number of dot buttons, and wire them up to the basic-sequence’s selectedIndex property (which basic-sequence actually inherits from core-selector).
 
-# 3. Work predictably in a wide variety of circumstances
+# 3. <a name="work-predictably"></a>Work predictably in a wide variety of circumstances
 If your component only has to do one thing, you’d think that would make it easier to create. But doing one thing _really well_ often turns out quite hard to do, because your component will need to perform that function predictably in a wide variety of circumstances.
 
 The standard HTML elements like p, div, img, strong, etc., are workhorses that can be used in many, many combinations. No matter what you throw at them, they continue to function, and (for the most part) the results are predictable. General purpose web components should be just as flexible and resilient.
@@ -74,7 +72,7 @@ This list is somewhat daunting. These points represent an ideal to strive for, r
 
 Also see the section on *** adapting to the user and the device ***.
 
-# 4. Be useful right out of the box
+# 4. <a name="immediately-useful"></a>Be useful right out of the box
 
 A good general component should be useful right away, with zero setup required. To evaluate this criterion, apply the “plain tag test”: If an HTML author does nothing more than types your component’s opening and closing tag, then adds some content text or child elements, will they get something useful?
 
@@ -94,7 +92,7 @@ That plain tag should be sufficient for a general-purpose component.
 
 As a rule of thumb, if an author must follow a set of component-specific instructions to get the component to do _anything_, the component probably isn’t (yet) general purpose.
 
-# 5. Be composable
+# 5. <a name="composable"></a>Be composable
 
 Much of the point of a general-purpose web component is to provide a foundation upon which others can build. Authors will use your component to create their own user interfaces, often combining your component with other existing components to create a new component. That’s called `composability`.
 
@@ -119,7 +117,7 @@ What this author wants is to have your component take care of sorting the childr
 
 This is currently a considerable **implementation challenge**. Writing code to traverse the content tree is tedious and complex, and feels like its working against the grain of the current design for Shadow DOM tree composition. Nevertheless, you’ll need to support such behavior if you’re going to make your component readily composable. The basic-web-components project is working on helper functions and other tools to more easily support content redistribution — so that it will be easier for you to write components that meet this composability standard.
 
-# 6. Be styleable
+# 6. <a name="styleable"></a>Be styleable
 
 A huge advantage of web components over earlier frameworks is a better way to let authors give a component a look and feel that’s consistent with their company’s brand and their application’s visual aesthetic. The mechanisms for styling components are fairly new, so it remains to be seen whether those mechanisms will really measure up to what authors need, but the capabilities do appear promising.
 
@@ -183,7 +181,7 @@ Unfortunately, the styling in magnify-text will apply to its direct content — 
 
 This solution is not general enough. If someone hosts a `<my-element>` inside another component, the styling will break again.
 
-# 7. Be extensible
+# 7. <a name="extensible"></a>Be extensible
 
 A general-purpose component should not only be useful in its own right, but also serve as a foundation other people can build upon and specialize to their own needs. Composability partly addresses this (see above), but another, more complex aspect of extensibility is support for subclassing. A web component author should be able to subclass your component (in Polymer, by use of the “extends” syntax) to create a new, specialized version of your component. The subclass should receive all the benefits of your base component class, as well as offer some interesting new abilities.
 
@@ -195,7 +193,7 @@ For example, you should expose method hooks which subclasses can override to add
 
 It can be hard to know ahead of time what sort of hooks other authors will want your component to provide. Normally, the need for such hooks only becomes apparent when someone (possibly you) first tries to use your component as a base class.
 
-# 8. Think small
+# 8. <a name="think-small"></a>Think small
 If someone has a user interface situation that can be addressed with your general-purpose component, they shouldn’t have to think twice about adopting it. In particular, they shouldn’t worry too much about the effect of your component will have on the size and number of downloaded resources required to get their page up and running.
 
 That means general-purpose components should be lightweight in size:
@@ -203,7 +201,7 @@ That means general-purpose components should be lightweight in size:
 * Prefer vector image forms (Unicode glyphs likely to be already be installed on the user’s device, SVG images) instead of raster image formats (PNG, JPG).
 * Avoid framework libraries (e.g., jQuery) that perform tasks — DOM manipulation, XMLHttpRequests — that can be handled directly by the browser. Web components target modern browsers; such frameworks aren’t necessary to get basic work done. (For one account, see *** LINK to jQuery post ***.)
 
-# 9. Adapt to the user and device
+# 9. <a name="user-and-device"></a>Adapt to the user and device
 
 Not only will authors use your general component in a *** wide variety of circumstances ***, the author’s end users will be a highly diverse population that interacts with your component on many kinds of devices. To the extent you can, you want to support that range of users and devices.
 
@@ -217,7 +215,7 @@ Accessibility and responsive design are topics that are well covered in other ar
 * Support keyboard shortcuts when your component has the focus, but avoid wiring up shortcuts that will apply to the entire page. Those could easily conflict with keyboard shortcuts the application author wishes to define themselves. Instead, expose methods that are useful to associate with keyboard shortcuts. The author can set up their own keyboard handling if they want, and will find it helpful to be able to easily wire up keys to the methods you have exposed.
 * If your component does respond to keyboard interaction when it has the focus, and does not contain individually focusable elements, consider defining a CSS :focus rule that renders a focus rectangle on the overall component. This is a small **implementation challenge**, as there is no single CSS rule that says, “Apply a focus rectangle here”.
 
-# 10. Deliver the key benefit to HTML authors, not just coders
+# 10. <a name="html-authors"></a>Deliver the key benefit to HTML authors, not just coders
 
 Lots of authors will want to use general-purpose components through plain HTML markup, without writing JavaScript. The world now has a lot of people who can write HTML but don’t consider themselves to be developers. Moreover, even JavaScript developers appreciate the convenience of being able to quickly wire components together using declarative HTML.
 
