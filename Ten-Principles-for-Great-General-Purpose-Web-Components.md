@@ -201,11 +201,11 @@ If someone has a user interface situation that can be addressed with your genera
 That means general-purpose components should be lightweight in size:
 
 * Prefer vector image forms (Unicode glyphs likely to be already be installed on the user’s device, SVG images) instead of raster image formats (PNG, JPG).
-* Avoid framework libraries (e.g., jQuery) that perform tasks — DOM manipulation, XMLHttpRequests — that can be handled directly by the browser. Web components target modern browsers; such frameworks aren’t necessary to get basic work done. (For one account, see *** LINK to jQuery post ***.)
+* Avoid framework libraries (e.g., jQuery) that perform tasks — DOM manipulation, XMLHttpRequests — that can be handled directly by the browser. Web components target modern browsers; such frameworks aren’t necessary to get basic work done. (For one opinion, see [Do web component developers still need jQuery?](http://blog.quickui.org/2013/06/04/do-web-component-developers-still-need-jquery/).)
 
 # 9. <a name="user-and-device"></a>Adapt to the user and device
 
-Not only will authors use your general component in a *** wide variety of circumstances ***, the author’s end users will be a highly diverse population that interacts with your component on many kinds of devices. To the extent you can, you want to support that range of users and devices.
+Not only will authors use your general component in a [wide variety of circumstances](#work-predictably), the author’s end users will be a highly diverse population that interacts with your component on many kinds of devices. To the extent you can, you want to support that range of users and devices.
 
 Traditionally, these two concerns have been covered as different topics. Addressing a range of user abilities is called “accessibility” (or “universal access”), while accommodating device aspects such as screen size is (currently) called “responsive design”. In practice, these topics tend to blend together. For example, doing a great job with keyboard input can be considered an accessibility concern (some people can’t use a mouse or pointing device) or a responsive design concern (taking advantage of a device’s keyboard when one is present is an appropriate means of responding to the device’s characteristics).
 
