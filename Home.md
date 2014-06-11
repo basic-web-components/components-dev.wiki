@@ -16,6 +16,7 @@ These aren't necessarily perfect, but at least have an initial implementation:
 * [basic-autosize-textarea](http://component.kitchen/basic-autosize-textarea). A text area that expands to contain its text.
 * [basic-element](http://component.kitchen/basic-element). This is the base class for some components in the basic-web-components project, and provides some useful helper functions.
 * [basic-framed-content](http://component.kitchen/basic-framed-content). Allows communication outside of a framed page.
+* [basic-list-box](http://component.kitchen/basic-list-box). A single-selection list box that supports selection highlighting (using the system highlight color) and keyboard navigation.
 * [basic-modes](http://component.kitchen/basic-modes). Shows a single child element at a time.
 * [basic-seamless-iframe](http://component.kitchen/basic-seamless-iframe). Allows communication with a framed page. Can automatically size to the framed content.
 * [basic-sequence-navigator](http://component.kitchen/basic-sequence-navigator). A lateral navigator that lets the user navigate through a sequence of child elements with next/previous buttons.
