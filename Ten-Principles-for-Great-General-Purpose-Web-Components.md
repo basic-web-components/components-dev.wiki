@@ -190,6 +190,7 @@ The basic points here are:
 
 * Allow data to be passed into your component via attributes. Basic usage of your component shouldn’t require JavaScript function calls. Among other things, this lets an HTML author wire up your component with declarative data binding; see below.
 * Have your component notify the host of changes through plain DOM events. Again, an HTML author can wire up two components by writing a declarative binding to have an event on one component trigger invocation of a method on another component.
+* Don't require any JavaScript initialization for basic use. This is part of being [useful right out of the box.](#immediately-useful).
 
 Data binding is an easy way for an HTML-level author to wire components together without JavaScript. This is made particularly easy with the Polymer “auto-binding” extension to the `<template>` element. This lets an author declaratively bind together the value of attributes on separate components in pure markup:
 
