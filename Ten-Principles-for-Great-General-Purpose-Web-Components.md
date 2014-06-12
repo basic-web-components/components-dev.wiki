@@ -19,7 +19,7 @@ The web component ecosystem is evolving rapidly, and these principles will undou
 
 # 1. <a name="common-need"></a>Address a common need
 
-The goal of the basic-web-components project is to provide solid components for very common user interface patterns. Good candidates for new components in this project are user interface patterns that a huge number of sites and apps currently implement by hand today. A pull-to-refresh or infinite scrolling component would be good examples, as those patterns appear everywhere.
+The goal of the basic-web-components project is to provide solid components for very common user interface patterns. (That extends to providing components useful as building blocks in implementing such patterns.) Good candidates for new components in this project are user interface patterns that a huge number of sites and apps currently implement by hand today. A pull-to-refresh or infinite scrolling component would be good examples, as those patterns appear everywhere.
 
 General-purpose components help other people create their own finished user interfaces. These are intended to be modified and adapted to many situations. Some ways to consider this point:
 
