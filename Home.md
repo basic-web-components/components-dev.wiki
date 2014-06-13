@@ -19,6 +19,7 @@ These aren't necessarily perfect, but at least have an initial implementation:
 * [basic-list-box](http://component.kitchen/components/basic-list-box). A single-selection list box that supports selection highlighting (using the system highlight color) and keyboard navigation.
 * [basic-modes](http://component.kitchen/basic-modes). Shows a single child element at a time.
 * [basic-seamless-iframe](http://component.kitchen/basic-seamless-iframe). Allows communication with a framed page. Can automatically size to the framed content.
+* [basic-selector](http://component.kitchen/basic-selector). Extends Polymer's core-selector to add support for distributed/reprojected content.
 * [basic-sequence-navigator](http://component.kitchen/basic-sequence-navigator). A lateral navigator that lets the user navigate through a sequence of child elements with next/previous buttons.
 * [basic-sequence](http://component.kitchen/basic-sequence). Allows next/previous navigation through a sequence of child elements. This provides no user interface of its own.
 * [basic-slideshow](http://component.kitchen/basic-slideshow). Automatically steps through a sequence of child elements (usually images) on a timed basis.
