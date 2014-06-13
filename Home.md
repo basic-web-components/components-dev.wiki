@@ -137,3 +137,7 @@ If you're interested in creating a web component that others can use, why not ta
 * Validating text input. Verifies that text input content meets some criteria.
 * Vote up/down. A pair of buttons to vote something up or down; can reflect the current state of the user’s vote.
 * Wizard. Steps the user through a task through a small set of pages.
+
+# Sponsorship
+
+The Basic Web Components project is open source, and sponsored by [Component Kitchen](http://component.kitchen). Component Kitchen offers a catalog of web components available for general use that include in-place demos, API documentation, and more. As Component Kitchen's own staff creates their site, they periodically need to create components which are general in purpose. They contribute these to the Basic Web Components project so that everyone in the wider web community can benefit.
