@@ -33,14 +33,14 @@ Web components allow you to break apart complex user interface tasks into meanin
 
 Here are some ways to gauge whether your component is focused on a single job:
 
-* You should be able to state the single, core role of the component concisely (ideally, in a single sentence) at the top of the component’s source code. If you find yourself listing out multiple responsibilities which are unique to your component, it’s probably doing more than one thing. You should probably break the component apart into smaller pieces. If your component inherits abilities from base classes, that’s another matter; what’s important is that your component itself contribute a very focused set of functionality.
+* You should be able to state the single, core role of the component concisely (ideally, in a single sentence) at the top of the component’s source code. If you find yourself listing out multiple responsibilities which are unique to your component, it’s probably doing more than one thing. You should probably break the component apart into smaller pieces. If your component inherits abilities from base classes, that’s another matter; what’s important is that your component itself contributes a very focused set of functionality.
 * It should be meaningful to use your component’s attributes/properties/methods in combination. If your component has two properties that can never be used in combination (“If the foo property is true, then the bar property must be set to false...”), you may need to refactor your component into multiple components that derive from a shared base class. The same thing goes for methods that have restrictions (“You can’t invoke the foo() method on this component if the bar attribute is true”).
 
 As an example, consider the separation of concerns among a small set of components in the basic-web-components collection related to navigating through sequences of child elements in various ways. Such a facility is often provided by a carousel component:
 
 ![basic-sequence-navigator](https://raw.githubusercontent.com/basic-web-components/basic-sequence-navigator/master/preview.png "basic-sequence-navigator")
 
-But rather than deliver this as a monolithic component that tries to cover every conceivable carousel situation, this component is built up from simpler pieces that each focus on doing one thing really well:
+The Basic Web Components implementation of this pattern is called [basic-sequence-navigator](http://component.kitchen/components/basic-sequence-navigator). Rather than deliver this as a monolithic component that tries to cover every conceivable carousel situation, this component is built up from simpler pieces that each focus on doing one thing really well:
 
 * [core-selection](https://github.com/Polymer/core-selection) is a base class in the Polymer library. It’s role is to remember an element that has been selected. Beyond that, it imposes no semantics about selection means. It provides no user interface of its own.
 * [core-selector](https://github.com/Polymer/core-selector) is another Polymer class which derives from core-selection. It’s primary responsibility is to track which of an element’s children is currently selected. It marks a child as selected, but doesn’t impose a notion of what a selected child element should actually look like — that decision is left open to the author.
