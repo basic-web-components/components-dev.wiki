@@ -89,9 +89,10 @@ A good general component should be useful right away, with zero setup required. 
 That plain tag should be sufficient for a general-purpose component.
 
 * Avoid requiring attributes on the opening tag. Your component should provide good default values for all attributes. Exceptions are components with no visual representation that act as data loaders (which require, for example, a URL attribute) or invisible data connectors (to general-purpose storage mechanisms like cookies or localStorage).
-* Avoid requiring CSS styling. It can be tricky to strike the right balance; see the discussion on [Be styleable](#styleable).
+* Avoid requiring CSS styling. It can be tricky to strike the right balance; see the discussion on how to [be styleable](#styleable).
 * Avoid requiring JavaScript to initialize the component or to perform the component’s most basic function.
-* Avoid requiring changes to the component host (e.g., the page) in order to properly host the component. Likewise, avoid requiring changes to the child elements to get them to work inside the component.
+* Avoid requiring changes to the component host (e.g., the page) in order to properly host the component.
+* Likewise, avoid requiring changes to the child elements to get them to work inside the component.
 
 As a rule of thumb, if an author must follow a set of component-specific instructions to get the component to do _anything_, the component probably isn’t (yet) general purpose.
 
