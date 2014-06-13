@@ -1,4 +1,4 @@
-This page lays out the principles that guide the development of the basic-web-components project. If you’re interested in contributing to the project, please consider how these apply to your contributions. Beyond this project, other people  may find these principles useful points to consider.
+This page lays out a set of principles for creating general-purpose web components that can be readily adopted in a wide range of sites and application. These principles guide the open source basic-web-components project, but anyone creating components for a wide audience may find these helpful. If you'd like to help make the web a better place, please consider applying these principles to your components.
 
 The core principles are:
 
