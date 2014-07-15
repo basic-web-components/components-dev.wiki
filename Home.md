@@ -13,16 +13,16 @@ The source for repositories in this project is open under the MIT license.
 
 These aren't necessarily perfect, but at least have an initial implementation:
 
-* [basic-autosize-textarea](http://component.kitchen/basic-autosize-textarea). A text area that expands to contain its text.
-* [basic-element](http://component.kitchen/basic-element). This is the base class for some components in the basic-web-components project, and provides some useful helper functions.
-* [basic-framed-content](http://component.kitchen/basic-framed-content). Allows communication outside of a framed page.
+* [basic-autosize-textarea](http://component.kitchen/components/basic-autosize-textarea). A text area that expands to contain its text.
+* [basic-element](http://component.kitchen/components/basic-element). This is the base class for some components in the basic-web-components project, and provides some useful helper functions.
+* [basic-framed-content](http://component.kitchen/components/basic-framed-content). Allows communication outside of a framed page.
 * [basic-list-box](http://component.kitchen/components/basic-list-box). A single-selection list box that supports selection highlighting (using the system highlight color) and keyboard navigation.
-* [basic-modes](http://component.kitchen/basic-modes). Shows a single child element at a time.
-* [basic-seamless-iframe](http://component.kitchen/basic-seamless-iframe). Allows communication with a framed page. Can automatically size to the framed content.
+* [basic-modes](http://component.kitchen/components/basic-modes). Shows a single child element at a time.
+* [basic-seamless-iframe](http://component.kitchen/components/basic-seamless-iframe). Allows communication with a framed page. Can automatically size to the framed content.
 * [basic-selector](https://github.com/basic-web-components/basic-selector). Extends Polymer's core-selector to add support for distributed/reprojected content.
-* [basic-sequence-navigator](http://component.kitchen/basic-sequence-navigator). A lateral navigator that lets the user navigate through a sequence of child elements with next/previous buttons.
-* [basic-sequence](http://component.kitchen/basic-sequence). Allows next/previous navigation through a sequence of child elements. This provides no user interface of its own.
-* [basic-slideshow](http://component.kitchen/basic-slideshow). Automatically steps through a sequence of child elements (usually images) on a timed basis.
+* [basic-sequence-navigator](http://component.kitchen/components/basic-sequence-navigator). A lateral navigator that lets the user navigate through a sequence of child elements with next/previous buttons.
+* [basic-sequence](http://component.kitchen/components/basic-sequence). Allows next/previous navigation through a sequence of child elements. This provides no user interface of its own.
+* [basic-slideshow](http://component.kitchen/components/basic-slideshow). Automatically steps through a sequence of child elements (usually images) on a timed basis.
 * [basic-text-extractor](https://github.com/basic-web-components/basic-text-extractor). Extracts the text of its content elements and exposes this as an attribute which can be bound to.
 
 # Desired components
