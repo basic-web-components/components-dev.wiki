@@ -14,10 +14,18 @@ The source for repositories in this project is open under the MIT license.
 These aren't necessarily perfect, but at least have an initial implementation:
 
 * [basic-autosize-textarea](http://component.kitchen/components/basic-autosize-textarea). A text area that expands to contain its text.
+* [basic-calendar-day](http://component.kitchen/components/basic-calendar-day). Shows a single day in a calendar.
+* [basic-calendar-month-days](http://component.kitchen/components/basic-calendar-month-days). Shows a single month's worth of days as a seven-column table. No headings.
+* [basic-calendar-month](http://component.kitchen/components/basic-calendar-month). Shows a single month from a calendar as a standard seven-column table, taking care to reflect a given culture’s preference for the first day of the week. Includes headings for month name, year, and days of week.
+* [basic-calendar-week](http://component.kitchen/components/basic-calendar-week). Shows a single week from a calendar as seven days in a row, taking care to reflect a given culture’s preference for the first day of the week.
+* [basic-culture-selector](http://component.kitchen/components/basic-culture-selector). Lets the user select a preferred language/culture from a list of supported languages/cultures. Can also be used behind the scenes to load language/culture settings.
+* [basic-days-of-week](http://component.kitchen/components/basic-days-of-week). Shows the names of the seven days of the week using a given culture’s day names in short/abbreviated/full format.
 * [basic-element](http://component.kitchen/components/basic-element). This is the base class for some components in the basic-web-components project, and provides some useful helper functions.
 * [basic-framed-content](http://component.kitchen/components/basic-framed-content). Allows communication outside of a framed page.
 * [basic-list-box](http://component.kitchen/components/basic-list-box). A single-selection list box that supports selection highlighting (using the system highlight color) and keyboard navigation.
 * [basic-modes](http://component.kitchen/components/basic-modes). Shows a single child element at a time.
+* [basic-month-and-year](http://component.kitchen/components/basic-month-and-year). Shows the month and year of a given date in a format appropriate for a given culture.
+* [basic-month-name](http://component.kitchen/components/basic-month-name). Shows a given culture’s name for the month of a given date.
 * [basic-seamless-iframe](http://component.kitchen/components/basic-seamless-iframe). Allows communication with a framed page. Can automatically size to the framed content.
 * [basic-selector](https://github.com/basic-web-components/basic-selector). Extends Polymer's core-selector to add support for distributed/reprojected content.
 * [basic-sequence-navigator](http://component.kitchen/components/basic-sequence-navigator). A lateral navigator that lets the user navigate through a sequence of child elements with next/previous buttons.
@@ -37,11 +45,8 @@ If you're interested in creating a web component that others can use, why not ta
 * Backdrop. Shows a background region of non-interactive elements behind the region’s main contents.
 * Breadcrumb bar. Indicates the user’s position in a navigational hierarchy.
 * Browser-specific. Conditionally shows contents based on the browser being used and/or whether the current browser supports a given feature.
-* Calendar day. Shows a single day in a calendar.
 * Calendar month navigator. Lets the user select a date, typically in the near future, by navigating through calendar months.
-* Calendar month. Shows a single month from a calendar as a standard seven-column table, taking care to reflect a given culture’s preference for the first day of the week.
 * Calendar months. Shows multiple months from a calendar.
-* Calendar week. Shows a single week from a calendar as seven days in a row, taking care to reflect a given culture’s preference for the first day of the week.
 * Carousel. See basic-sequence-navigator.
 * Central column. A region whose main central column is fixed in width, and horizontally centered with respect to the viewport.
 * Checked list box. A list box showing a check box next to each item; the user can create a multiple selection by checking the boxes.
@@ -56,7 +61,6 @@ If you're interested in creating a web component that others can use, why not ta
 * Date combo box. Lets the user type a date or choose one from a dropdown calendar.
 * Date range calendar. Lets the user select a date range, typically in the near future.
 * Date text box. Lets the user type a date in several culture-specific formats.
-* Days of week. Shows the names of the seven days of the week using a given culture’s day names in short/abbreviated/full format.
 * Delimited list. A list of items interspersed with a decorative element (bullet, vertical bar, etc.) for cleaner delineation.
 * Device specific. Conditionally shows contents based on the type of device being used and/or device capabilities.
 * Dialog. A popup window, typically modal.
@@ -80,8 +84,6 @@ If you're interested in creating a web component that others can use, why not ta
 * Menu separator. A line separating commands in a menu.
 * Menu. A popup menu, often in a menu bar.
 * Mobile date/time picker. Platform-sensitive collection of elements which emulate the platform’s native date/time picker.
-* Month and year. Shows the month and year of a given date in a format appropriate for a given culture.
-* Month name. Shows a given culture’s name for the month of a given date.
 * Multi list box. A list that supports multiple selection, including keyboard navigation.
 * Multiple file uploader. Allows the user to click or drag-and-drop to supply multiple files for upload.
 * Number with units. Facilitates entry of a number with units (e.g., “10 in.”, “5 minutes”, “60 kg”). Accepts an array of allowable units.
