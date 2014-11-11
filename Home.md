@@ -18,6 +18,7 @@ These aren't necessarily perfect, but at least have an initial implementation:
 * [basic-calendar-month-days](http://component.kitchen/components/basic-calendar-month-days). Shows a single month's worth of days as a seven-column table. No headings.
 * [basic-calendar-month](http://component.kitchen/components/basic-calendar-month). Shows a single month from a calendar as a standard seven-column table, taking care to reflect a given culture’s preference for the first day of the week. Includes headings for month name, year, and days of week.
 * [basic-calendar-week](http://component.kitchen/components/basic-calendar-week). Shows a single week from a calendar as seven days in a row, taking care to reflect a given culture’s preference for the first day of the week.
+* [basic-carousel](http://component.kitchen/components/basic-carousel). Lets the user navigate through a sequence of child elements with next/previous buttons.
 * [basic-culture-selector](http://component.kitchen/components/basic-culture-selector). Lets the user select a preferred language/culture from a list of supported languages/cultures. Can also be used behind the scenes to load language/culture settings.
 * [basic-days-of-week](http://component.kitchen/components/basic-days-of-week). Shows the names of the seven days of the week using a given culture’s day names in short/abbreviated/full format.
 * [basic-element](http://component.kitchen/components/basic-element). This is the base class for some components in the basic-web-components project, and provides some useful helper functions.
@@ -28,7 +29,6 @@ These aren't necessarily perfect, but at least have an initial implementation:
 * [basic-month-name](http://component.kitchen/components/basic-month-name). Shows a given culture’s name for the month of a given date.
 * [basic-seamless-iframe](http://component.kitchen/components/basic-seamless-iframe). Allows communication with a framed page. Can automatically size to the framed content.
 * [basic-selector](https://github.com/basic-web-components/basic-selector). Extends Polymer's core-selector to add support for distributed/reprojected content.
-* [basic-sequence-navigator](http://component.kitchen/components/basic-sequence-navigator). A lateral navigator that lets the user navigate through a sequence of child elements with next/previous buttons.
 * [basic-sequence](http://component.kitchen/components/basic-sequence). Allows next/previous navigation through a sequence of child elements. This provides no user interface of its own.
 * [basic-slideshow](http://component.kitchen/components/basic-slideshow). Automatically steps through a sequence of child elements (usually images) on a timed basis.
 * [basic-text-extractor](https://github.com/basic-web-components/basic-text-extractor). Extracts the text of its content elements and exposes this as an attribute which can be bound to.
