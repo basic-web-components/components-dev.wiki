@@ -108,7 +108,6 @@ If you're interested in creating a web component that others can use, why not ta
 * Progress indicator. Platform-sensitive representation of an ongoing operation whose expected duration is unknown.
 * Pull to refresh. A region which the user can pull down to reveal a platform-sensitive “Pull to refresh” and “Loading” representation.
 * Radio button list. A list box showing a radio button next to each item; an alternative way to represent selection in a single-selection list.
-* Repeater. Creates a certain number of instances of another element class.
 * Ribbon. A space-sensitive presentation of a set of commands.
 * Rich text editor. Supports the basics: bold, italic, insert link, etc.
 * Rotating panels with dots. Rotates (once or indefinitely) through a sequence of horizontally-arranged pages, usually to add visual interest to a home page.
