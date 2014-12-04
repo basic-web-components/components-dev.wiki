@@ -19,8 +19,8 @@ If you just want to try out a component like basic-list-box, the simplest way ma
 {
   "name": "test",
   "dependencies": {
-    "basic-framed-content": "basic-web-components/basic-framed-content#master"
-    "basic-list-box": "basic-web-components/basic-list-box#master",
+    "basic-framed-content": "basic-web-components/basic-framed-content#master",
+    "basic-list-box": "basic-web-components/basic-list-box#master"
   }
 }
 ```
