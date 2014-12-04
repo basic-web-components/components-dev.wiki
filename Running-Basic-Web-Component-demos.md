@@ -10,4 +10,24 @@ This means that cloning a Basic Web Component repository and running `bower inst
 
 # Creating a minimal project that includes a component
 
-If you just want to try out a component, the simplest way may to create a trivial project that includes that component:
+If you just want to try out a component like basic-list-box, the simplest way may to create a trivial project that includes that component:
+
+1. Create a new folder.
+2. Copy the following into a file called bower.json:
+
+```
+{
+  "name": "test",
+  "dependencies": {
+    "basic-framed-content": "basic-web-components/basic-framed-content#master"
+    "basic-list-box": "basic-web-components/basic-list-box#master",
+  }
+}
+```
+
+The first dependency is basic-framed-content, a component used in many of the Basic Web Component demos so that those demos can be shown inline on [Component Kitchen](http://component.kitchen).
+
+3. Replace `basic-list-box` in the bower.json with the name of the component you want to try.
+4. Run `bower install`. This will install the component and its dependencies.
+5. You can find the demo file for the component in question inside .../bower_components/basic-list-box/index.html. (Replace basic-list-box with the name of the component you're trying.)
+6. Use your browser to open that index.html file.
