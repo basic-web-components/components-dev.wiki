@@ -1,6 +1,6 @@
 # Creating a sample project to try out a component
 
-If you just want to try out a component like basic-list-box, the simplest way may to create a trivial project that includes that component:
+If you just want to try out a component like basic-list-box, the simplest way is to create a trivial sample project that includes that component:
 
 1. Create a new folder.
 2. Copy the following into a file called bower.json:
