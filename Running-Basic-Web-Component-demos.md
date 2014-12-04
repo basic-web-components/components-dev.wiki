@@ -1,1 +1,3 @@
-...
+The components in the Basic Web Components are set up for distribution via the [Bower](http://basic.io) package manager, which presents some limitations. Specifically, it is hard to organize files so that the component repository can *both*: A) be installed with Bower, and B) be cloned directly as a standalone project in order to run the project's demo. For now, the project repositories are optimized for scenario A (installation with Bower), since that's the most common way people will pick up these components.
+
+That can make it slightly harder to just try out a component to confirm it does what you want.
