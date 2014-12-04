@@ -6,9 +6,11 @@ The components in the Basic Web Components are set up for distribution via the [
 
 For now, the project repositories are optimized for scenario #1 (installation with Bower), since that's the most common way people will pick up these components.
 
-This means that cloning a Basic Web Component repository and running `bower install` inside the top folder will likely **not** give you what you want. You'll end up with the component's dependencies installed inside a new bower_components *subfolder*. The component source will not be expecting the dependencies to end up there, so the demo will not work.
+This means that cloning a Basic Web Component repository and running `bower install` inside the top folder will likely **not** give you what you want. You'll end up with the component's dependencies installed inside a new bower_components *subfolder*, which is not where the component and the demo are expecting to find their dependencies.
 
-# Creating a minimal project that includes a component
+Instead, follow the steps below to create a simple test project.
+
+# Creating a sample project to try out a component
 
 If you just want to try out a component like basic-list-box, the simplest way may to create a trivial project that includes that component:
 
