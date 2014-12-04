@@ -17,14 +17,15 @@ If you just want to try out a component like basic-list-box, the simplest way is
 
 The first dependency is basic-framed-content, a component used in many of the Basic Web Component demos so that those demos can be shown inline on [Component Kitchen](http://component.kitchen).
 
-3. Replace `basic-list-box` in the bower.json with the name of the component you want to try.
-4. Run `bower install`. This will install the component and its dependencies.
-5. You can find the demo file for the component in question inside .../bower_components/basic-list-box/index.html. (Replace basic-list-box with the name of the component you're trying.)
-6. Use your browser to open that index.html file.
+The second dependency is the name of the component you want to try. If you want to try something other than basic-list-box, replace *both* occurrences of that string in that line with the name of the component you want.
+
+3. Run `bower install`. This will install the component and its dependencies.
+4. You can find the demo file for the component in question inside .../bower_components/basic-list-box/index.html. (Replace basic-list-box with the name of the component you're trying.)
+5. Use your browser to open that index.html file.
 
 ## Why the Basic Web Components repositories are set up this way
 
-The components in the Basic Web Components are set up for distribution via the [Bower](http://basic.io) package manager, which presents some limitations. Specifically, it is hard to organize files so that the component repository can be used in *both* of the following ways:
+The components in the Basic Web Components are set up for distribution via the [Bower](http://basic.io) package manager, which presents a limitation: it is hard to organize files so that the component repository can be used in *both* of the following ways.
 
 1. As a component installed with Bower. When a component is installed with Bower, the contents of the component repo generally end up inside a folder called `bower_components` (or, often, just `components`). This means the component, the component demo, and any other auxiliary imports all expect to find the component's dependencies in peer folders. If a component called basic-list-box has a dependency on another component called basic-element, it expects to find that dependency at the peer location "../basic-element/basic-element.html".
 
