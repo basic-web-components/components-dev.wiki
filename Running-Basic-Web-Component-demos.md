@@ -7,19 +7,19 @@ Prerequisites: You'll need [Node](http://nodejs.org/), [Bower](http://bower.io) 
 1. Create a new folder in a file system location accessible by your locally-installed web server.
 2. In that folder, create a file called bower.json, and paste the following text inside it:
 
-```
-{
-  "name": "test",
-  "dependencies": {
-    "basic-framed-content": "basic-web-components/basic-framed-content#master",
-    "basic-list-box": "basic-web-components/basic-list-box#master"
-  }
-}
-```
+    ```
+    {
+      "name": "test",
+      "dependencies": {
+        "basic-framed-content": "basic-web-components/basic-framed-content#master",
+        "basic-list-box": "basic-web-components/basic-list-box#master"
+      }
+    }
+    ```
 
-The first dependency is basic-framed-content, a component used in many of the Basic Web Component demos so that those demos can be shown inline on [Component Kitchen](http://component.kitchen).
+   The first dependency is basic-framed-content, a component used in many of the Basic Web Component demos so that those demos can be shown inline on [Component Kitchen](http://component.kitchen).
 
-The second dependency is the name of the component you want to try. If you want to try something other than basic-list-box, replace *both* occurrences of that string in that line with the name of the component you want.
+   The second dependency is the name of the component you want to try. If you want to try something other than basic-list-box, replace *both* occurrences of that string in that line with the name of the component you want.
 
 3. From a command line, navigate to this folder and run `bower install`. This will install the component you want and all its dependencies.
 4. You can find the demo file for the component in question inside <your_folder>/bower_components/basic-list-box/index.html. (Replace basic-list-box with the name of the component you're trying.)
