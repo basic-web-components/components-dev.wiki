@@ -1,8 +1,10 @@
 # Creating a sample project to try out a component
 
-If you just want to try out a component like basic-list-box, the simplest way is to create a trivial sample project that includes that component:
+If you just want to try out a component like basic-list-box, the simplest way is to create a trivial sample project that includes that component.
 
-1. Create a new folder.
+Prerequisites: You'll need [Node](http://nodejs.org/), [Bower](http://bower.io) (installed globally, e.g., with `npm install -g bower`), and a local web server (Apache, etc.).
+
+1. Create a new folder in a file system location accessible by your locally-installed web server.
 2. Copy the following into a file called bower.json inside that folder:
 
 ```
@@ -20,8 +22,8 @@ The first dependency is basic-framed-content, a component used in many of the Ba
 The second dependency is the name of the component you want to try. If you want to try something other than basic-list-box, replace *both* occurrences of that string in that line with the name of the component you want.
 
 3. Run `bower install`. This will install the component and its dependencies.
-4. You can find the demo file for the component in question inside .../bower_components/basic-list-box/index.html. (Replace basic-list-box with the name of the component you're trying.)
-5. Use your browser to open that index.html file.
+4. You can find the demo file for the component in question inside <your_folder>/bower_components/basic-list-box/index.html. (Replace basic-list-box with the name of the component you're trying.)
+5. Use your browser to open that page through your local web server.
 
 ## Why the Basic Web Components repositories are set up this way
 
