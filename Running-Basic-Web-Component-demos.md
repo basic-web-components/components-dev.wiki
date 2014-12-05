@@ -5,7 +5,7 @@ If you just want to try out a component like basic-list-box, the simplest way is
 Prerequisites: You'll need [Node](http://nodejs.org/), [Bower](http://bower.io) (best installed globally), and a local web server (Apache, etc.).
 
 1. Create a new folder in a file system location accessible by your locally-installed web server.
-2. Copy the following into a file called bower.json inside that folder:
+2. In that folder, create a file called bower.json, and paste the following text inside it:
 
 ```
 {
