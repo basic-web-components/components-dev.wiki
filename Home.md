@@ -47,7 +47,6 @@ If you're interested in creating a web component that others can use, why not ta
 * Browser-specific. Conditionally shows contents based on the browser being used and/or whether the current browser supports a given feature.
 * Calendar month navigator. Lets the user select a date, typically in the near future, by navigating through calendar months.
 * Calendar months. Shows multiple months from a calendar.
-* Carousel. See basic-sequence-navigator.
 * Central column. A region whose main central column is fixed in width, and horizontally centered with respect to the viewport.
 * Checked list box. A list box showing a check box next to each item; the user can create a multiple selection by checking the boxes.
 * Close box. A platform-sensitive representation of a button that will close the current dialog or window.
