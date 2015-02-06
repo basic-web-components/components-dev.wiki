@@ -111,7 +111,6 @@ If you're interested in creating a web component that others can use, why not ta
 * Rich text editor. Supports the basics: bold, italic, insert link, etc.
 * Rotating panels with dots. Rotates (once or indefinitely) through a sequence of horizontally-arranged pages, usually to add visual interest to a home page.
 * Scroll-up bar. Appears only when user scrolls down, then up. See http://usabilitypost.com/2014/05/24/the-scroll-up-bar/. Combine with persistent navigation bar?
-* Scroll threshold. Utility component that tracks scroll position and generates events when threshold conditions are met.
 * Search box. A text box with standard decorations (magnifying class, customizable “Search” hint) to suggest a search field.
 * Sequence with dots. Sliding panels which add a series of dots (or labels?) to navigate its contents. Should support touch swiping.
 * Slider. Accepts a discrete number in a constrained range.
