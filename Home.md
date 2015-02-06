@@ -66,7 +66,7 @@ If you're interested in creating a web component that others can use, why not ta
 * Editable in place. An element that supports its own in situ editing.
 * Editable text. A piece of static text data which can be clicked to produce a text box that can then be used to edit the data.
 * Expandable summary. A block of content with a “More” link at bottom; clicking this reveals the remainder of the content.
-* Fader. Instead of clipping content, it fades out content on the right or bottom edge to suggest additional content exists but could not fit.
+* Fade overflow. Instead of clipping content, it fades out content on the right or bottom edge to suggest additional content exists but could not fit.
 * File uploader. Allows the user to click or drag-and-drop to supply a single file for upload.
 * Full screen expandable. A region supporting a mode in which the region will expand to fill the entire screen.
 * Full screen. A region which fills the viewport, independent of the size of the page content.
@@ -110,9 +110,8 @@ If you're interested in creating a web component that others can use, why not ta
 * Ribbon. A space-sensitive presentation of a set of commands.
 * Rich text editor. Supports the basics: bold, italic, insert link, etc.
 * Rotating panels with dots. Rotates (once or indefinitely) through a sequence of horizontally-arranged pages, usually to add visual interest to a home page.
-* RSS  entry. Shows the headlines and/or full text of some or all of the entries in the indicated RSS feed; links to full articles. Used as a template within the RSS feed component.
-* RSS feed. Shows some or all of the entries in the indicated RSS feed. This is mostly about retrieving data, and like other basic-web-components, should provide minimal styling (if any).
 * Scroll-up bar. Appears only when user scrolls down, then up. See http://usabilitypost.com/2014/05/24/the-scroll-up-bar/. Combine with persistent navigation bar?
+* Scroll threshold. Utility component that tracks scroll position and generates events when threshold conditions are met.
 * Search box. A text box with standard decorations (magnifying class, customizable “Search” hint) to suggest a search field.
 * Sequence with dots. Sliding panels which add a series of dots (or labels?) to navigate its contents. Should support touch swiping.
 * Slider. Accepts a discrete number in a constrained range.
