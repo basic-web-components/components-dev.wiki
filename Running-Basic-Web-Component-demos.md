@@ -1,4 +1,4 @@
-NOTE: These instructions cover early versions of Basic Web Components up to 0.5. **For versions 6.0, please see [[Repository Organization]].**
+NOTE: These instructions cover early versions of Basic Web Components up to 0.5. **For versions 6.0, please see [[Contributing]].**
 
 -----
 
