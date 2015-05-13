@@ -1,3 +1,7 @@
+NOTE: These instructions cover early versions of Basic Web Components up to 0.5. **For versions 6.0, please see [[Repository Organization]].**
+
+-----
+
 # Creating a sample project to try out a component
 
 If you just want to try out a component like basic-list-box, the simplest way is to create a trivial sample project that includes that component.
