@@ -1,4 +1,4 @@
-NOTE: These instructions cover early versions of Basic Web Components up to 0.5. **For versions 6.0, please see the the [consolidated Basic Web Components repository](https://github.com/basic-web-components/basic-web-components).**
+NOTE: These instructions cover early versions of Basic Web Components up to 0.5. **For versions 6.0, please see the [consolidated Basic Web Components repository](https://github.com/basic-web-components/basic-web-components).**
 
 -----
 
